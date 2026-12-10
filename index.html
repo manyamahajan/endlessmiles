@@ -760,7 +760,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  let thr=keys.ArrowUp||keys.w||keys.W,brk=keys.ArrowDown||keys.s||keys.S,st=(keys.ArrowRight||keys.d||keys.D?1:0)-(keys.ArrowLeft||keys.a||keys.A?1:0);
  if(touch){const x=touch.clientX/innerWidth,y=touch.clientY/innerHeight;thr=1;if(y>.82)brk=1,thr=0;st=x<.33?-1:x>.67?1:0}
  if(GS==='drive'){if(TC.gas)thr=1;if(TC.brk||TC.jb){brk=1;thr=0}if(TC.st)st=TC.st}
- const G=C.grip*1.4*(RAIN?.72:1)*(1+pl.v/90),vmax=(HWY?62:45)*(bodyI===5?1.2:1),acc=12;
+ const G=C.grip*1.4*(RAIN?.72:1)*(1+pl.v/90),vmax=(HWY?62:45)*(bodyI===5?1.2:1),acc=C.acc*.45;
  if(GS==='menu'||auto&&GS==='drive'){if(!LN.includes(pl.al))pl.al=LN.reduce((b,l)=>Math.abs(l-pl.d)<Math.abs(b-pl.d)?l:b);
   const tr=traffOn,ld=L=>{let g=999,v=30;if(tr)for(const t of traffic)if(Math.abs(t.d-L)<2.4){const x=t.s-pl.s-2.4-t.hl;if(x>-2&&x<g){g=x;v=t.v}}return{g,v}},
    bk=L=>tr&&traffic.some(t=>Math.abs(t.d-L)<2.6&&t.s>pl.s-14&&t.s<pl.s+35+Math.max(0,pl.v-t.v)*1.2);
@@ -771,7 +771,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
   thr=pl.v<vd-.5;brk=pl.v>vd+.8;st=cl((pl.al-pl.d)*.4,-1,1)}
  const nit=0;
  const vcap=vmax,A2=acc;
- if(thr)pl.v+=A2*(1-.5*pl.v/vcap)*dt;else if(brk)pl.v-=28*dt;else pl.v-=(3+pl.v*.02)*dt;
+ if(thr)pl.v+=A2*(1-.6*pl.v/vcap)*dt;else if(brk)pl.v-=28*dt;else pl.v-=(3+pl.v*.02)*dt;
  if(pl.v>vcap)pl.v-=Math.min(pl.v-vcap,(nit?0:9)*dt+.5*dt);pl.v=Math.max(0,pl.v);
  const kp=kap(pl.s);
  const maxL=5.5+pl.v*.1,tgt=st*Math.min(1,pl.v/6)*maxL;pl.dd+=(tgt-pl.dd)*Math.min(1,dt*6);
